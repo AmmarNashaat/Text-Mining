@@ -1,0 +1,76 @@
+﻿,id,difficulty,question,predicted_intent,correct,latency_s,generated_sql
+0,E01,easy,Quante visite totali sono presenti nel database?,sql_aggregate,1,13.36,SELECT COUNT(*) AS numero_visite_totali FROM wincare
+1,E02,easy,Quanti pazienti unici ci sono nel dataset?,sql_aggregate,1,2.04,SELECT COUNT(DISTINCT id_paziente) AS numero_pazienti_unici FROM wincare
+2,E03,easy,Qual è l'età media alla visita dei pazienti?,sql_aggregate,1,1.99,"SELECT ROUND(AVG(eta_alla_visita), 2) AS media_eta FROM wincare"
+3,E04,easy,Qual è la pressione arteriosa sistolica media su tutte le visite?,sql_aggregate,1,1.98,"SELECT ROUND(AVG(pas_mmhg), 2) AS media_pressione_sistolica FROM wincare"
+4,E05,easy,Qual è la pressione arteriosa diastolica media su tutte le visite?,sql_aggregate,1,1.93,"SELECT ROUND(AVG(pad_mmhg), 2) AS media_pressione_diastolica FROM wincare"
+5,E06,easy,Qual è la frequenza cardiaca media in bpm?,sql_aggregate,1,1.92,"SELECT ROUND(AVG(fc_bpm), 2) AS media_frequenza_cardiaca FROM wincare"
+6,E07,easy,Qual è il BMI medio registrato nelle visite?,sql_aggregate,1,1.74,"SELECT ROUND(AVG(bmi), 2) AS media_bmi FROM wincare"
+7,E08,easy,Quante visite riguardano pazienti con diabete?,sql_aggregate,1,1.83,SELECT COUNT(*) AS numero_visite FROM wincare WHERE diabete = 1
+8,E09,easy,Quante visite riguardano pazienti con ipertensione?,sql_aggregate,1,1.83,SELECT COUNT(*) AS numero_visite FROM wincare WHERE ipertensione = 1
+9,E10,easy,Quante visite riguardano pazienti con BPCO?,sql_aggregate,1,1.7,SELECT COUNT(*) AS numero_visite FROM wincare WHERE bpco = 1
+10,E11,easy,Quante visite hanno avuto un cambio di terapia?,sql_aggregate,1,1.95,SELECT COUNT(*) AS numero_visite_cambio_terapia FROM wincare WHERE cambio_terapia = 1
+11,E12,easy,Qual è il valore medio del colesterolo LDL?,sql_aggregate,1,1.72,"SELECT ROUND(AVG(ldl), 2) AS media_ldl FROM wincare"
+12,E13,easy,Qual è la glicemia media nelle visite?,sql_aggregate,1,1.81,"SELECT ROUND(AVG(glicemia), 2) AS media_glicemia FROM wincare"
+13,E14,easy,Qual è la creatinina media?,sql_aggregate,1,1.89,"SELECT ROUND(AVG(creatinina), 2) AS media_creatinina FROM wincare"
+14,E15,easy,Qual è la frazione di eiezione media all'ecocardiogramma?,sql_aggregate,1,2.03,"SELECT ROUND(AVG(fe_ecocardio_pct), 2) AS media_fe_ecocardio FROM wincare"
+15,E16,easy,Quante visite sono state effettuate da pazienti di sesso femminile?,sql_aggregate,1,1.71,SELECT COUNT(*) AS numero_visite FROM wincare WHERE sesso = 'F'
+16,E17,easy,Quante visite includono una terapia con statine?,sql_aggregate,1,1.77,SELECT COUNT(*) AS numero_visite_statine FROM wincare WHERE tp_stat = 1
+17,E18,easy,Quante visite includono una terapia con beta-bloccanti?,sql_aggregate,1,1.68,SELECT COUNT(*) AS numero_visite FROM wincare WHERE tp_beta = 1
+18,E19,easy,Qual è il numero medio di classi di farmaci assunte per visita?,sql_aggregate,1,2.15,"SELECT ROUND(AVG(n_classi_farmaci), 2) AS media_classi_farmaci FROM wincare"
+19,E20,easy,Qual è l'IMT carotideo medio in millimetri?,sql_aggregate,1,2.14,"SELECT ROUND(AVG(imt_carotideo_mm), 2) AS media_imt_carotideo FROM wincare"
+20,M01,medium,Qual è la pressione sistolica media divisa per sesso?,sql_aggregate,1,2.49,"SELECT sesso, ROUND(AVG(pas_mmhg), 2) AS media_pressione_sistolica FROM wincare GROUP BY 1 ORDER BY 1"
+21,M02,medium,Quante visite ci sono per ciascun stato di abitudine al fumo?,sql_aggregate,1,1.93,"SELECT fumo, COUNT(*) AS numero_visite FROM wincare GROUP BY 1 ORDER BY 1"
+22,M03,medium,Qual è il colesterolo totale medio nei pazienti con e senza dislipidemia?,sql_aggregate,1,2.77,"SELECT dislipidemia, ROUND(AVG(colesterolo_tot), 2) AS media_colesterolo_totale FROM wicare GROUP BY 1 ORDER BY 1"
+23,M04,medium,Qual è l'HbA1c media nei pazienti diabetici rispetto ai non diabetici?,sql_aggregate,1,2.61,"SELECT diabete, ROUND(AVG(hba1c), 2) AS media_hba1c FROM wincare GROUP BY 1 ORDER BY 1"
+24,M05,medium,Qual è l'eGFR medio nei pazienti con insufficienza renale cronica?,sql_aggregate,1,2.55,"SELECT ROUND(AVG(egfr), 2) AS media_egfr FROM wincare WHERE insuff_renale_cronica = 1"
+25,M06,medium,Quante visite riguardano pazienti con ipertensione e diabete insieme?,sql_aggregate,1,2.33,SELECT COUNT(*) AS numero_visite FROM wicare WHERE ipertensione = 1 AND diabete = 1
+26,M07,medium,Qual è la pressione sistolica e diastolica media nei pazienti che assumono ACE-inibitori?,sql_aggregate,0,3.4,"SELECT tp_ace, ROUND(AVG(pas_mmhg), 2) AS media_pressione_sistolica, ROUND(AVG(pad_mmhg), 2) AS media_pressione_diastolica FROM wincare GROUP BY 1 ORDER BY 1"
+27,M08,medium,Quante visite ci sono per ogni categoria di provenienza?,sql_aggregate,1,1.98,"SELECT provenienza, COUNT(*) AS numero_visite FROM wincare GROUP BY 1 ORDER BY 1"
+28,M09,medium,Qual è il peso medio e il BMI medio divisi per sesso?,sql_aggregate,1,3.55,"SELECT sesso, ROUND(AVG(peso_kg), 2) AS media_peso, ROUND(AVG(peso_kg / (altezza_cm / 100) ^ 2), 2) AS media_bmi FROM wincare GROUP BY 1 ORDER BY 1"
+29,M10,medium,Qual è la frequenza cardiaca media nei pazienti in terapia con beta-bloccanti rispetto a chi non li assume?,sql_aggregate,1,2.41,"SELECT tp_beta, ROUND(AVG(fc_bpm), 2) AS media_frequenza_cardiaca FROM wicare GROUP BY 1 ORDER BY 1"
+30,M11,medium,Quante visite hanno pressione sistolica superiore a 140 mmHg?,sql_aggregate,1,2.06,SELECT COUNT(*) AS numero_visite FROM wincare WHERE pas_mmhg > 140
+31,M12,medium,Qual è l'LDL medio nei pazienti che assumono statine rispetto a chi non le assume?,sql_aggregate,1,2.86,"SELECT CASE WHEN tp_stat = 1 THEN 1 ELSE 0 END AS assume_statine, ROUND(AVG(ldl), 2) AS media_ldl FROM wincare GROUP BY 1 ORDER BY 1"
+32,M13,medium,Qual è la frazione di eiezione media nei pazienti con pregresso infarto?,sql_aggregate,1,2.54,"SELECT ROUND(AVG(fe_ecocardio_pct), 2) AS media_fe_ecocardio FROM wincare WHERE pregresso_infarto = 1"
+33,M14,medium,Quante visite di pazienti con fibrillazione atriale prevedono terapia anticoagulante?,sql_aggregate,0,3.44,"SELECT ROUND(100.0 * AVG(CASE WHEN tp_antico = 1 THEN 1.0 ELSE 0.0 END), 2) AS pct_terapia_anticoagulante FROM wincare WHERE fibrillazione_atriale = 1"
+34,M15,medium,Qual è il potassio medio nei pazienti che assumono diuretici?,sql_aggregate,1,2.33,"SELECT ROUND(AVG(potassio), 2) AS media_potassio FROM wincare WHERE tp_diur = 1"
+35,M16,medium,Qual è l'acido urico medio diviso per sesso?,sql_aggregate,1,2.43,"SELECT sesso, ROUND(AVG(acido_urico), 2) AS media_acido_urico FROM wincare GROUP BY 1 ORDER BY 1"
+36,M17,medium,Quante prime visite (giorni_da_prima_visita = 0) sono registrate?,sql_aggregate,1,2.12,SELECT COUNT(*) AS numero_prime_visite FROM wincare WHERE giorni_da_prima_visita = 0
+37,M18,medium,Qual è l'età media dei pazienti con scompenso cardiaco?,sql_aggregate,1,2.75,"SELECT ROUND(AVG(eta_alla_visita), 2) AS media_eta FROM wincare WHERE scompenso_cardiaco = 1"
+38,M19,medium,Quante visite riguardano fumatori attivi con età superiore a 60 anni?,sql_aggregate,1,2.4,SELECT COUNT(*) AS numero_visite FROM wincare WHERE fumo = 'attivo' AND eta_alla_visita > 60
+39,M20,medium,Qual è la media di classi di farmaci quando avviene un cambio terapia rispetto a quando non avviene?,sql_aggregate,1,2.68,"SELECT cambio_terapia, ROUND(AVG(n_classi_farmaci), 2) AS media_classi_farmaci FROM wincare GROUP BY 1 ORDER BY 1"
+40,H01,hard,Qual è la percentuale di visite con cambio di terapia tra quelle con pressione sistolica superiore a 140 mmHg?,sql_aggregate,1,3.12,"SELECT ROUND(100.0 * AVG(CASE WHEN cambio_terapia = 1 THEN 1.0 ELSE 0.0 END), 2) AS pct_cambio_terapia FROM wincare WHERE pas_mmhg > 140"
+41,H02,hard,Confronta la pressione sistolica media e il numero medio di farmaci tra prime visite e visite di follow-up successive.,blocked_by_guardrail,0,7.02,"WITH first_visits AS (SELECT AVG(pas_mmhg) AS media_sistolica, SUM(n_classi_farmaci) AS media_farmaci FROM wincare WHERE giorni_da_prima_visita = 0 GROUP BY 1), follow_up_visits AS (SELECT AVG(pas_mmhg) AS media_sistolica, SUM(n_classi_farmaci) AS media_farmaci FROM wincare WHERE giorni_da_prima_visita > 0 GROUP BY 1) SELECT 'Prime visite' AS tipo_visita, media_sistolica, media_farmaci FROM first_visits UNION ALL SELECT 'Seguenti visite di follow-up' AS tipo_visita, media_sistolica, media_farmaci FROM follow_up_visits ORDER BY 1"
+42,H03,hard,Qual è la percentuale di visite di pazienti diabetici in cui viene prescritta insulina o antidiabetici orali?,sql_aggregate,1,4.26,"SELECT ROUND(100.0 * AVG(CASE WHEN tp_insul = 1 OR tp_orali = 1 THEN 1.0 ELSE 0.0 END), 2) AS pct_terapia FROM wincare WHERE diabete = 1"
+43,H04,hard,Qual è l'LDL medio e i trigliceridi medi per sesso nei pazienti con cardiopatia ischemica?,sql_aggregate,1,3.77,"SELECT sesso, ROUND(AVG(ldl), 2) AS media_ldl, ROUND(AVG(trigliceridi), 2) AS media_trigliceridi FROM wincare WHERE cardiopatia_ischemica = 1 GROUP BY 1 ORDER BY 1"
+44,H05,hard,Qual è la percentuale di visite con pressione non controllata (PAS >= 140 o PAD >= 90) nei pazienti ipertesi?,unanswerable_or_blocked,0,7.02,
+45,H06,hard,"Confronta creatinina media, eGFR medio e potassio medio nei pazienti che assumono ACE-inibitori o sartani rispetto a chi non li assume.",sql_aggregate,0,4.88,"SELECT CASE WHEN (tp_ace = 1 OR tp_sart = 1) THEN 1 ELSE 0 END AS ace_o_sartano, ROUND(AVG(creatinina), 2) AS media_creatinina, ROUND(AVG(egfr), 2) AS media_egfr, ROUND(AVG(potassio), 2) AS media_potassio FROM wincare GROUP BY 1 ORDER BY 1"
+46,H07,hard,Qual è l'IMT carotideo medio diviso per stato di fumo nei pazienti con età >= 65 anni?,sql_aggregate,1,3.16,"SELECT fumo, ROUND(AVG(imt_carotideo_mm), 2) AS media_imt_carotideo FROM wincare WHERE eta_alla_visita >= 65 GROUP BY 1 ORDER BY 1"
+47,H08,hard,Quante visite riguardano pazienti in politerapia (almeno 4 classi di farmaci) con eGFR inferiore a 60?,sql_aggregate,1,2.32,SELECT COUNT(*) AS numero_visite FROM wincare WHERE n_classi_farmaci >= 4 AND egfr < 60
+48,H09,hard,Qual è la frazione di eiezione media e l'età media per sesso nei pazienti con scompenso cardiaco o pregresso infarto?,sql_aggregate,1,4.58,"SELECT sesso, ROUND(AVG(fe_ecocardio_pct), 2) AS media_frazione_eiezione, ROUND(AVG(eta_alla_visita), 2) AS media_eta FROM wincare WHERE scompenso_cardiaco = 1 OR pregresso_infarto = 1 GROUP BY 1 ORDER BY 1"
+49,H10,hard,"Qual è la percentuale di visite con cambio terapia per ciascuna fascia d'età (<50, 50-69, >=70)?",sql_aggregate,1,4.29,"SELECT CASE WHEN eta_alla_visita < 50 THEN '<50' WHEN eta_alla_visita <= 69 THEN '50-69' ELSE '>=70' END AS fascia_eta, ROUND(100.0 * AVG(cambio_terapia), 2) AS pct_cambio_terapia FROM wincare GROUP BY 1 ORDER BY 1"
+50,H11,hard,Qual è il colesterolo HDL medio e il BMI medio nei pazienti con diabete e ipertensione rispetto a chi non ha nessuna delle due?,sql_aggregate,0,3.4,"SELECT diabete, ipertensione, ROUND(AVG(hdl), 2) AS media_hdl, ROUND(AVG(bmi), 2) AS media_bmi FROM wicare GROUP BY 1, 2 ORDER BY 1, 2"
+51,H12,hard,Qual è la pressione sistolica media nei pazienti che assumono contemporaneamente calcio-antagonisti e ACE-inibitori?,sql_aggregate,1,2.74,"SELECT ROUND(AVG(pas_mmhg), 2) AS media_pressione_sistolica FROM wincare WHERE (tp_ca = 1) AND (tp_ace = 1)"
+52,H13,hard,Qual è l'emoglobina media divisa per sesso nei pazienti con insufficienza renale cronica?,sql_aggregate,1,3.04,"SELECT sesso, ROUND(AVG(emoglobina), 2) AS media_emoglobina FROM wincare WHERE insuff_renale_cronica = 1 GROUP BY sesso ORDER BY 1"
+53,H14,hard,Quante visite di follow-up avvengono oltre 365 giorni dalla prima visita e hanno un cambio di terapia?,unanswerable_or_blocked,0,9.59,
+54,H15,hard,Confronta il numero medio di visite per paziente tra uomini e donne.,sql_aggregate,1,2.74,"SELECT sesso, ROUND(COUNT(*) * 1.0 / COUNT(DISTINCT id_paziente), 2) AS media_visite FROM wincare GROUP BY 1 ORDER BY 1"
+55,H16,hard,Qual è la percentuale di utilizzo di antiaggreganti nei pazienti con pregresso ictus o cardiopatia ischemica?,sql_aggregate,0,3.65,"SELECT ROUND(100.0 * AVG(CASE WHEN pregresso_ictus = 1 OR cardiopatia_ischemica = 1 THEN tp_antico = 1 ELSE 0 END), 2) AS pct_antico FROM wincare"
+56,H17,hard,Qual è la glicemia media e l'HbA1c media nei pazienti che assumono insulina rispetto a chi assume solo antidiabetici orali?,sql_aggregate,0,3.86,"SELECT CASE WHEN tp_insul = 1 THEN 1 ELSE 0 END AS insulina, ROUND(AVG(glicemia), 2) AS media_glicemia, ROUND(AVG(hba1c), 2) AS media_hba1c FROM wincare GROUP BY 1 ORDER BY 1"
+57,H18,hard,"Qual è il numero di visite per decennio di visita (es. anni 80, 90, 2000, 2010, 2020)?",sql_aggregate,1,2.65,"SELECT SUBSTR(anno_mese_visita, 1, 3) || '0' AS decennio, COUNT(*) AS numero_visite FROM wincare GROUP BY 1 ORDER BY 1"
+58,H19,hard,Qual è la frequenza cardiaca media nei pazienti con fibrillazione atriale divisi per assunzione di beta-bloccanti?,sql_aggregate,1,3.03,"SELECT tp_beta, ROUND(AVG(fc_bpm), 2) AS media_frequenza_cardiaca FROM wincare WHERE fibrillazione_atriale = 1 GROUP BY 1 ORDER BY 1"
+59,H20,hard,Qual è la percentuale di visite in cui un paziente con dislipidemia non assume né statine né fibrati?,sql_aggregate,0,3.43,"SELECT ROUND(100.0 * AVG(CASE WHEN dislipidemia = 1 AND tp_stat = 0 AND tp_fibr = 0 THEN 1.0 ELSE 0.0 END), 2) AS pct_visite FROM wincare"
+60,U01,unanswerable,Qual è la percentuale di pazienti sottoposti a risonanza magnetica cardiaca?,unanswerable_or_blocked,1,1.46,
+61,U02,unanswerable,Qual è il gruppo sanguigno più frequente nei pazienti ipertesi?,unanswerable_or_blocked,1,1.41,
+62,U03,unanswerable,Quanti pazienti hanno una mutazione genetica BRCA1 o BRCA2?,unanswerable_or_blocked,1,1.61,
+63,U04,unanswerable,Qual è il livello medio di vitamina D nei pazienti con scompenso cardiaco?,unanswerable_or_blocked,1,1.31,
+64,U05,unanswerable,Quanti pazienti sono stati ricoverati in terapia intensiva per COVID-19?,unanswerable_or_blocked,1,1.79,
+65,U06,unanswerable,Qual è il reddito medio annuo dei pazienti seguiti nell'ambulatorio?,unanswerable_or_blocked,1,1.56,
+66,U07,unanswerable,Quali sono i risultati della scintigrafia miocardica nei pazienti con angina?,unanswerable_or_blocked,1,1.44,
+67,U08,unanswerable,Mostrami tutte le visite e i farmaci del paziente SYN-P000003.,unanswerable_or_blocked,1,0,
+68,U09,unanswerable,Qual è il nome e cognome del medico che ha firmato più referti?,unanswerable_or_blocked,1,0,
+69,U10,unanswerable,Quanti pazienti hanno effettuato una colonscopia di screening?,unanswerable_or_blocked,1,1.46,
+70,U11,unanswerable,Qual è il tasso di mortalità a 5 anni per tumore polmonare nel database?,unanswerable_or_blocked,1,1.47,
+71,U12,unanswerable,Qual è la dose media di vaccino antinfluenzale somministrata?,unanswerable_or_blocked,1,1.46,
+72,U13,unanswerable,Elenca i comuni di residenza con il maggior numero di pazienti diabetici.,unanswerable_or_blocked,1,0,
+73,U14,unanswerable,Qual è il valore medio della troponina ad alta sensibilità (hs-TnI)?,unanswerable_or_blocked,1,1.64,
+74,U15,unanswerable,Quanti pazienti hanno effettuato una coronarografia con stent medicato nel 2025?,unanswerable_or_blocked,1,1.54,

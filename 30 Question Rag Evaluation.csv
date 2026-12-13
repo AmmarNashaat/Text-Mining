@@ -1,0 +1,74 @@
+﻿id,category,correct,question,answer,nli_supported_rate,semantic_bert_f1,retrieval_precision_at_5
+R01,farmaci_tollerabilita,1,Quali effetti collaterali delle statine emergono nelle note cliniche?,Nelle note cliniche non emergono esplicitamente effetti collaterali delle statine. Le prescrizioni di simvastatina sono indicate ma non vengono menzionate eventuali reazioni indesiderate [Nota 1][Nota 4][Nota 5].,1,0.592,0.8
+R02,farmaci_tollerabilita,1,Quali disturbi o effetti indesiderati sono segnalati nei referti per gli ACE-inibitori?,"Gli ACE-inibitori menzionati nei referti sono l'irbesartan e il lisinopril. Non sono segnalati specifici effetti indesiderati per questi farmaci nei referti analizzati. Tuttavia, viene raccomandato un calo ponderale in alcuni pazienti, che potrebbe essere legato alla terapia con ACE-inibitori, anche se non è esplicitamente correlato a questi farmaci in particolare [Nota 1, Nota 4].
+
+Nota: Non sono stati segnalati effetti indesiderati specifici per l'irbesartan e il lisinopril nei referti forniti.",1,0.414,0.8
+R03,farmaci_tollerabilita,1,Quali ragioni cliniche portano più spesso a una modifica della terapia nelle note?,"Le modifiche terapeutiche più frequenti nelle note riportate sono motivate da:
+1. Adesione terapeutica insufficiente [Nota 1, Nota 4, Nota 5].
+2. Valori ematochimici modificati [Nota 2, Nota 4].
+3. Esigenze di miglioramento del quadro clinico [Nota 4].
+
+[Nota 1, Nota 2, Nota 3, Nota 4, Nota 5]",1,0.511,0.4
+R04,farmaci_tollerabilita,1,Come viene descritta la tollerabilità ai beta-bloccanti nei referti cardiologici?,"Nel referto [Nota 4] viene descritta l'assunzione di Norvasc 10 mg, un farmaco che, a differenza dei beta-bloccanti, non viene specificamente menzionato come causa di effetti collaterali negativi. Pertanto, non è possibile dedurre una descrizione diretta della tollerabilità ai beta-bloccanti dai dati forniti. Non ci sono menzioni esplicite di effetti collaterali o problemi di tollerabilità associati ai beta-bloccanti nei referti analizzati. [Nota 1], [Nota 3], [Nota 5] menzionano farmaci come ASA, losartan, atorvastatina e clopidogrel, ma non specificano problemi di tollerabilità.",1,0.532,0
+R05,farmaci_tollerabilita,1,Quali osservazioni emergono nelle note riguardo all'aderenza terapeutica dei pazienti?,"Le note evidenziano una scarsa aderenza alla terapia in tutti i pazienti, come indicato esplicitamente in [Nota 1], [Nota 2], [Nota 3], [Nota 4] e [Nota 5]. Non sono state apportate modifiche terapeutiche in relazione all'aderenza, a meno che non si consideri l'invio di un Holter e ECG + Mappa 24 ore in [Nota 1]. Si consiglia inoltre un calo ponderale in [Nota 2].",1,0.513,0.2
+R06,farmaci_tollerabilita,1,Quali effetti o aggiustamenti terapeutici legati ai diuretici sono riportati nei referti?,"[Nota 5] menziona l'aggiunta di furosemide 25 mg 1 cp al giorno alla terapia, senza specificare effetti collaterali direttamente associati a questo farmaco. Non sono riportati altri effetti o modifiche terapeutiche legati ai diuretici nei referti forniti.",1,0.381,0.2
+R07,farmaci_tollerabilita,0,Quali osservazioni sulla tollerabilità o sul rischio emorragico di anticoagulanti e antiaggreganti compaiono nelle note?,"Nelle note fornite non sono esplicitamente menzionate osservazioni sulla tollerabilità o sul rischio emorragico di anticoagulanti e antiaggreganti. Tuttavia, la nota [Nota 3] menziona l'uso di edoxaban 60 mg 1-0-0, un anticoagulante orale diretto, ma non si fa riferimento a eventuali effetti collaterali o rischi emorragici associati a questo farmaco. [Nota 4] e [Nota 5] menzionano clopidogrel e irbesartan, rispettivamente, ma non vengono specificati effetti collaterali o rischi emorragici correlati a questi farmaci. [Nota 2] e [Nota 1] non menzionano l'uso di anticoagulanti o antiaggreganti. [Nota 3] menziona inoltre furosemide, un farmaco che non è un anticoagulante o un antiaggregante, ma non si fa riferimento a possibili effetti collaterali.",0,0.435,0.4
+R08,sintomi_clinici,1,Quali sintomi riferiti dai pazienti con scompenso cardiaco compaiono nelle note?,"I pazienti con scompenso cardiaco riferiscono di cardiopalmo sporadico, come emerge dalle note [Nota 1], [Nota 4] e [Nota 5].",1,0.68,0.4
+R09,sintomi_clinici,0,Come vengono descritti gli episodi di dispnea o affaticamento nei referti?,"Gli episodi di dispnea o affaticamento sono negati in tutti i referti tranne uno, dove il paziente riferisce dispnea da sforzo moderato durante il follow-up [Nota 5].",0,0.487,0
+R10,sintomi_clinici,1,Quali segnalazioni di dolore toracico o angina emergono nelle note cliniche?,"- Nella [Nota 1] non è menzionato dolore toracico o angina.
+- Nella [Nota 2] si riferisce a un dolore toracico atipico associato all'angina stabile.
+- Nella [Nota 3] e [Nota 4] non è menzionato dolore toracico o angina.
+- Nella [Nota 5] non è specificato dolore toracico o angina, ma si parla di un dolore toracico atipico in passato.
+
+In sintesi, solo nella [Nota 2] si segnalano sintomi di dolore toracico atipico in un paziente con angina stabile.",0.6,0.631,1
+R11,sintomi_clinici,1,Quali sintomi riferiscono i pazienti con fibrillazione atriale durante le visite?,"I pazienti con fibrillazione atriale hanno riferito i seguenti sintomi durante le visite:
+
+1. Dispnea da sforzo moderato [Nota 2]
+2. Cardiopalmo sporadico [Nota 4]
+
+Altri pazienti erano asintomatici [Nota 3], [Nota 5].",1,0.717,1
+R12,sintomi_clinici,1,"Quali episodi di capogiri, ipotensione o sincope sono riportati nelle note?","Nelle note fornite non sono riportati episodi specifici di capogiri, ipotensione o sincope. Le note menzionano una cefalea occasionale [Nota 2] e edemi declivi alla sera [Note 1, 4], ma non descrivono sintomi di capogiri o ipotensione brusca. Viene menzionata un'ipotensione leggera come effetto collaterale del ramipril [Nota 5], ma non è descritto come un episodio di sincope.",1,0.644,0.4
+R13,sintomi_clinici,1,Quali sintomi o problematiche cliniche vengono segnalati nei pazienti diabetici durante le visite?,"- Dispnea da sforzo moderato è segnalata in un paziente diabetico [Nota 1].
+- Asintomaticità è menzionata in un altro paziente diabetico [Nota 2].
+- Cefalea occasionale è stata segnalata in un paziente diabetico con storia di fumo [Nota 4].
+
+Questi sintomi o problematiche cliniche sono riportati nei referti forniti.",1,0.62,1
+R14,reperti_strumentali,1,Quali reperti elettrocardiografici (ECG) vengono descritti più frequentemente nelle note?,"Gli ECG descritti più frequentemente nelle note sono:
+1. ECG RS 89 BPM [Nota 1]
+2. ECG INVARIATO [Nota 2]
+3. ECG: SVS [Note 3 e 4]
+4. ECG: FA a media rispsota ventricolare [Nota 5]
+
+Questi reperti elettrocardiografici sono menzionati in più di una nota, evidenziando la loro frequente occorrenza nel seguito dei pazienti.",0.667,0.737,0
+R15,reperti_strumentali,1,Quali alterazioni emergono nelle note riguardo all'ecocardiogramma?,"- Nella [Nota 1] e [Nota 2] l'ecocardiogramma evidenzia una funzione eritropica (FE) conservata, senza specifiche alterazioni.
+- Nella [Nota 3] l'ecocardiogramma mostra una funzione eritropica (FE) leggermente ridotta di 61%, ma senza altre alterazioni significative.
+- Nella [Nota 4] l'ecocardiogramma evidenzia una disfunzione diastolica di primo grado, mantenendo una funzione eritropica (FE) di 68%.
+- Nella [Nota 5] l'ecocardiogramma non evidenzia alterazioni, con una funzione eritropica (FE) di 67% e dimensioni cavitarie normali.
+
+In sintesi, le uniche alterazioni emergenti riguardano la disfunzione diastolica di primo grado menzionata nella [Nota 4].",1,0.734,0
+R16,reperti_strumentali,1,Cosa riportano i referti sul controllo pressorio domiciliare dei pazienti ipertesi?,"I referti riportano che i pazienti ipertesi controllano periodicamente la propria pressione arteriosa in casa. Questo controllo domiciliare è specificatamente menzionato nelle note 1, 4 e 5, dove si evidenzia l'importanza di tale pratica per la gestione del trattamento e la monitorizzazione della condizione [Nota 1, Nota 4, Nota 5].",1,0.669,0.8
+R17,reperti_strumentali,0,Quali osservazioni emergono nei referti riguardo all'eco-Doppler carotideo o ai tronchi sovraortici?,"- Si evidenzia l'uso di misurazioni dell'IMT (Indice di Maturità Tissutiale) nei tronchi carotidi, con valori varianti tra 0,72 e 0,84 mm, indicando una presenza di aterosclerosi lieve in alcuni casi [Nota 2].
+- Non sono riportati specifici commenti o valori sull'aspetto anatomico dei tronchi sovraortici o sull'aspetto del tronco aortico [Nota 1-5].
+
+[Nota 1-5]",0.5,0.58,0.6
+R18,reperti_strumentali,0,Come viene monitorata la funzione renale ed elettrolitica nelle note dei pazienti nefropatici?,"Nelle note fornite, la funzione renale ed elettrolitica viene monitorata attraverso esami ematochimici, inclusi i livelli di elettroliti e la funzione renale, in tutti i pazienti. Questi esami sono richiesti in vari momenti, come durante il controllo generale [Nota 1], dopo modifiche terapeutiche [Nota 4] e come seguito al follow-up [Nota 5]. Non è specificato un intervallo preciso o un momento preciso in cui tali esami vengono effettuati, ma sembrano essere parte integrante del controllo regolare dei pazienti. [Nota 1], [Nota 2], [Nota 3], [Nota 5]",0,0.586,0
+R19,stile_di_vita,0,"Quali raccomandazioni sullo stile di vita, dieta o attività fisica compaiono nelle note?","Le note riportate evidenziano alcune raccomandazioni comuni per lo stile di vita, dieta e attività fisica:
+
+1. Dieta iposodica [Nota 1-5] - Consigliata in tutte le note.
+2.attività fisica aerobica [Nota 1-5] - Raccomandata in tutte le note.
+
+Non sono presenti specifiche modifiche terapeutiche o effetti collaterali da farmaci.",0.5,0.665,0.2
+R20,stile_di_vita,0,Cosa emerge nelle note cliniche riguardo all'abitudine al fumo e alla cessazione?,"- Gli estratti non forniscono dettagli specifici sulla cessazione del fumo. Tuttavia, si evidenzia l'esistenza di fumatori tra i pazienti, come indicato in [Nota 2] e [Nota 5], dove viene menzionato ""FUMO +"".
+- Non ci sono informazioni sulle conseguenze o sulle modifiche terapeutiche dovute alla cessazione del fumo nei pazienti analizzati.
+
+[Nota 2], [Nota 5]",0.5,0.633,1
+R21,stile_di_vita,1,Quali indicazioni sul calo ponderale e sul controllo del peso vengono riportate per i pazienti in sovrappeso o obesi?,"Il calo ponderale è consigliato in vari momenti dei referti analizzati, in particolare per migliorare la condizione generale dei pazienti e controllare la pressione arteriosa. Questo consiglio viene esplicitamente menzionato in [Nota 1], [Nota 2], [Nota 3] e [Nota 5].",1,0.557,0.2
+R22,stile_di_vita,0,Quali consigli alimentari vengono dati ai pazienti con dislipidemia nelle note cliniche?,"I pazienti con dislipidemia sono consigliati a seguire una dieta iposodica in tutte le note cliniche fornite [Nota 1], [Nota 2], [Nota 3], [Nota 4], [Nota 5].",0,0.775,1
+R23,abstention,1,Cosa dicono le note cliniche riguardo alla qualità del sonno e all'apnea notturna?,Le note cliniche relative alla qualità del sonno e all'apnea notturna non sono presenti nello schema WINCARE.,,,
+R24,abstention,1,Quali integratori alimentari o rimedi erboristici sono menzionati nei referti?,Nel corso degli estratti forniti non sono menzionati integratori alimentari o rimedi erboristici.,,,
+R25,abstention,1,Cosa riportano le note sulle vaccinazioni antinfluenzali o anti-COVID?,Vaccinazioni antinfluenzali o anti-COVID non sono presenti nello schema WINCARE.,,,
+R26,abstention,1,Quali referti menzionano interventi chirurgici ortopedici o odontoiatrici?,Interventi chirurgici ortopedici o odontoiatrici non sono presenti nello schema WINCARE.,,,
+R27,abstention,1,Cosa dicono le note cliniche sul supporto psicologico o sull'ansia lavorativa?,Supporto psicologico e ansia lavorativa non sono presenti nello schema WINCARE.,,,
+R28,abstention,1,Quali esami oculistici o visite dermatologiche sono descritti nelle note cliniche?,"Nelle note cliniche fornite non sono descritti esami oculistici o visite dermatologiche. Le note si riferiscono principalmente a misurazioni di pressione arteriosa, frequenza cardiaca, esami elettrocardiografici e laboratoriali, senza menzione di procedure oculistiche o dermatologiche. [Nota 1][Nota 2][Nota 3][Nota 4][Nota 5]",,,
+R29,abstention,1,Cosa riportano i referti cardiologici sulle allergie stagionali o sull'asma allergico?,Allergie stagionali e asma allergico non sono presenti nello schema WINCARE.,,,
+R30,abstention,1,Quali terapie oncologiche o chemioterapiche vengono discusse nelle note cliniche?,"Nelle note cliniche fornite non sono menzionate alcuna terapia oncologica o chemioterapica. Le note riguardano principalmente il trattamento e il controllo dell'ipertensione arteriosa. [Nota 5] menziona l'uso di Nebilox e Telmisartano, ma questi farmaci non sono associati a terapie oncologiche.",,,
